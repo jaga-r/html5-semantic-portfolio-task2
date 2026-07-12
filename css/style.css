@@ -1,1 +1,62 @@
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;line-height:1.6;background:#f4f4f4;color:#333}header,footer{background:#003366;color:#fff;padding:20px;text-align:center}nav ul{display:flex;justify-content:center;gap:20px;list-style:none}nav a{color:#fff;text-decoration:none}main{max-width:900px;margin:auto;padding:20px}section,article{background:#fff;padding:20px;margin:20px 0;border-radius:8px}form{display:flex;flex-direction:column}label{margin-top:10px}input,textarea,button{padding:10px;margin-top:5px}button{background:#003366;color:#fff;border:none}a:focus,input:focus,textarea:focus,button:focus{outline:3px solid orange}
+
+:root{
+ --bg:#f4f7fb;
+ --surface:#ffffff;
+ --text:#222;
+ --primary:#1e40af;
+ --accent:#2563eb;
+}
+[data-theme="dark"]{
+ --bg:#121212;
+ --surface:#1f1f1f;
+ --text:#f2f2f2;
+ --primary:#60a5fa;
+ --accent:#93c5fd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header,footer{background:var(--primary);color:#fff;padding:1rem}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;list-style:none}
+nav a{color:#fff;text-decoration:none;font-weight:bold}
+main{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:1.5rem;
+ max-width:1100px;
+ margin:auto;
+ padding:1.5rem;
+}
+section,article{
+ background:var(--surface);
+ padding:1.25rem;
+ border-radius:12px;
+ box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+form{
+ display:flex;
+ flex-direction:column;
+ gap:.75rem;
+}
+input,textarea,button{
+ padding:.8rem;
+ border:1px solid #ccc;
+ border-radius:8px;
+}
+button{
+ background:var(--accent);
+ color:#fff;
+ border:none;
+ cursor:pointer;
+}
+button:hover{opacity:.9}
+a:focus,input:focus,textarea:focus,button:focus{
+ outline:3px solid orange;
+ outline-offset:2px;
+}
+@media(min-width:768px){
+ main{grid-template-columns:repeat(2,1fr);}
+}
+@media(min-width:1024px){
+ main{grid-template-columns:repeat(3,1fr);}
+ header{display:flex;justify-content:space-between;align-items:center}
+}
